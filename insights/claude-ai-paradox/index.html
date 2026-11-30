@@ -1,0 +1,485 @@
+ 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>The AI Paradox: Claude Doesn't Know About the Tools Built for It | Oleg Piklovskyi</title>
+
+<meta name="description" content="An exploration by Oleg Piklovskyi of Claude, artificial intelligence, MCP and the rapidly evolving ecosystem of tools built for language models.">
+<meta name="author" content="Oleg Piklovskyi">
+<meta name="robots" content="index, follow">
+
+<link rel="canonical" href="https://olegpiklovskyi.github.io/insights/claude-ai-paradox/">
+
+<meta property="og:type" content="article">
+<meta property="og:title" content="The AI Paradox: Claude Doesn't Know About the Tools Built for It">
+<meta property="og:description" content="What happens when AI proposes tools that developers have already built for it?">
+<meta property="og:url" content="https://olegpiklovskyi.github.io/insights/claude-ai-paradox/">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "The AI Paradox: Claude Doesn't Know About the Tools Built for It",
+  "description": "An exploration of the evolving ecosystem of tools built for artificial intelligence.",
+  "author": {
+    "@type": "Person",
+    "name": "Oleg Piklovskyi",
+    "url": "https://olegpiklovskyi.github.io/"
+  },
+  "datePublished": "2026-11-30",
+  "inLanguage": "en",
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://olegpiklovskyi.github.io/insights/claude-ai-paradox/"
+  }
+}
+</script>
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    background: #0b0e14;
+    color: #e9edf4;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    line-height: 1.8;
+}
+
+a {
+    color: #91b4ff;
+    text-decoration: none;
+}
+
+a:hover {
+    text-decoration: underline;
+}
+
+header {
+    border-bottom: 1px solid #252b36;
+}
+
+nav {
+    max-width: 1100px;
+    margin: auto;
+    padding: 22px 24px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo {
+    font-size: 26px;
+    font-weight: 800;
+}
+
+.nav-links {
+    display: flex;
+    gap: 20px;
+}
+
+main {
+    max-width: 850px;
+    margin: auto;
+    padding: 60px 24px;
+}
+
+.category {
+    color: #e6a477;
+    font-size: 12px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+}
+
+h1 {
+    font-size: clamp(34px, 6vw, 58px);
+    line-height: 1.15;
+    letter-spacing: -1.5px;
+    margin: 22px 0;
+}
+
+.intro {
+    font-size: 21px;
+    color: #a5adbb;
+    line-height: 1.6;
+}
+
+.author {
+    color: #a5adbb;
+    font-size: 14px;
+    padding: 20px 0 30px;
+    border-bottom: 1px solid #292f3a;
+}
+
+.content {
+    padding-top: 24px;
+    font-size: 18px;
+}
+
+h2 {
+    font-size: clamp(25px, 4vw, 32px);
+    line-height: 1.3;
+    margin: 48px 0 20px;
+    letter-spacing: -0.5px;
+}
+
+p {
+    margin: 20px 0;
+}
+
+blockquote {
+    margin: 32px 0;
+    padding: 22px 26px;
+    background: #131821;
+    border-left: 3px solid #91b4ff;
+    border-radius: 0 12px 12px 0;
+    font-size: 21px;
+    font-weight: 500;
+}
+
+.table-wrap {
+    overflow-x: auto;
+    margin: 30px 0;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 15px;
+}
+
+th, td {
+    padding: 16px;
+    border: 1px solid #292f3a;
+    text-align: left;
+    vertical-align: top;
+}
+
+th {
+    background: #171d27;
+}
+
+.note {
+    background: #131821;
+    border: 1px solid #292f3a;
+    border-radius: 12px;
+    padding: 22px;
+    margin-top: 40px;
+    color: #a5adbb;
+    font-size: 14px;
+}
+
+.back {
+    display: inline-block;
+    margin-top: 40px;
+    font-weight: 600;
+}
+
+footer {
+    border-top: 1px solid #252b36;
+    padding: 30px 24px;
+    text-align: center;
+    color: #a5adbb;
+    font-size: 14px;
+}
+
+@media (max-width: 600px) {
+    main {
+        padding: 36px 22px;
+    }
+
+    .content {
+        font-size: 17px;
+    }
+
+    .intro {
+        font-size: 18px;
+    }
+
+    th, td {
+        padding: 12px;
+    }
+
+    blockquote {
+        font-size: 19px;
+        padding: 18px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<nav>
+    <a class="logo" href="/">OP.</a>
+    <div class="nav-links">
+        <a href="/">Home</a>
+        <a href="/insights/">Insights</a>
+    </div>
+</nav>
+</header>
+
+<main>
+<article>
+
+<span class="category">Artificial Intelligence</span>
+
+<h1>The AI Paradox: Claude Doesn't Know About the Tools Built for It</h1>
+
+<p class="intro">
+I asked Claude what developers should build for it.
+Every promising idea we investigated already had an
+existing counterpart. What followed revealed something
+more interesting than the ideas themselves.
+</p>
+
+<div class="author">
+By <a href="/">Oleg Piklovskyi</a>
+&middot; November 30, 2026
+&middot; 3 min read
+</div>
+
+<div class="content">
+
+<h2>I Asked the Wrong Question</h2>
+
+<p>
+What would artificial intelligence build for itself
+if it could choose?
+</p>
+
+<p>
+I asked Claude to identify its weaknesses and propose
+an open-source project that could address them.
+</p>
+
+<p>
+The answers sounded promising. Persistent memory.
+Citation verification. Better language benchmarks.
+More efficient codebase navigation.
+</p>
+
+<p>There was just one problem.</p>
+
+<p><strong>Someone had already built them.</strong></p>
+
+<div class="table-wrap">
+<table>
+<thead>
+<tr>
+<th>Claude's proposal</th>
+<th>What already exists</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Persistent memory</td>
+<td><a href="https://danielmarbach.github.io/mnemonic/">Mnemonic</a></td>
+</tr>
+<tr>
+<td>Citation verification</td>
+<td>
+<a href="https://pypi.org/project/citesure/">CiteSure</a>,
+<a href="https://github.com/sebhaan/semanticcite">SemanticCite</a>
+</td>
+</tr>
+<tr>
+<td>Ukrainian-language benchmarks</td>
+<td>
+<a href="https://aclanthology.org/2024.unlp-1.13.pdf">Eval-UA-tion</a>,
+<a href="https://arxiv.org/pdf/2511.05040">UA-Code-Bench</a>
+</td>
+</tr>
+<tr>
+<td>Codebase context optimization</td>
+<td><a href="https://github.com/yamadashy/repomix">Repomix</a></td>
+</tr>
+</tbody>
+</table>
+</div>
+
+<p>
+Claude identified genuine limitations. What it
+underestimated was how many developers were already
+working to overcome them.
+</p>
+
+<p>So I pushed further.</p>
+
+<h2>The Idea That Should Have Been Unique</h2>
+
+<p>
+Claude proposed something more ambitious: a system
+that would inform AI about changes occurring after
+its knowledge cutoff.
+</p>
+
+<p>
+Imagine a model confidently recommending a software
+library without realizing that its API has changed.
+Or explaining legislation without knowing that it
+has been amended.
+</p>
+
+<p>The problem is not merely outdated knowledge.</p>
+
+<blockquote>
+It is the difficulty of recognizing when that
+knowledge has become outdated.
+</blockquote>
+
+<p>
+Even this problem is already attracting researchers.
+<a href="https://arxiv.org/html/2511.12116v1">LLMLagBench</a>,
+for example, investigates the temporal boundaries
+of knowledge in language models.
+</p>
+
+<p>
+The proposed idea was therefore not entering
+an unexplored field.
+</p>
+
+<h2>The Ecosystem AI Cannot Fully See</h2>
+
+<p>
+We often measure AI progress through model intelligence,
+reasoning capabilities, and benchmark scores.
+</p>
+
+<p>
+But another transformation is happening outside
+the models.
+</p>
+
+<p>
+Developers are building an independent layer of
+memory, verification, context management, and external
+knowledge around artificial intelligence.
+</p>
+
+<p>
+This ecosystem evolves continuously, while much
+of a model's knowledge remains tied to its training.
+</p>
+
+<p>
+The result is an unusual asymmetry: a model can
+identify a problem without knowing that an entire
+category of software already exists to address it.
+</p>
+
+<p>
+This is not simply a limitation of intelligence.
+It is a limitation of awareness.
+</p>
+
+<h2>When Software Is No Longer Designed Only for Humans</h2>
+
+<p>
+Several projects I encountered use the Model Context
+Protocol (MCP).
+</p>
+
+<p>
+Their immediate users are not necessarily people
+navigating interfaces. They are AI agents discovering
+and invoking capabilities.
+</p>
+
+<p>
+For decades, developers optimized software for
+human interaction.
+</p>
+
+<p>
+Now, they must also consider how machines interpret
+instructions, discover functionality, evaluate
+relevance, and decide which tools to use.
+</p>
+
+<p>
+Documentation is becoming part of the machine interface.
+</p>
+
+<p>
+Discoverability is becoming an engineering problem.
+</p>
+
+<h2>The Human Advantage</h2>
+
+<p>
+I began this experiment looking for a unique
+GitHub project.
+</p>
+
+<p>
+I ended it questioning the way we search for innovation.
+</p>
+
+<p>
+Asking AI what to build may be a useful starting
+point. But its suggestions are not evidence of
+originality, unmet demand, or an unexplored market.
+</p>
+
+<p>
+The real opportunities may lie in knowledge that
+models cannot easily acquire: firsthand experience,
+specialized industries, local realities, cultural
+nuances, and problems that have not yet been documented.
+</p>
+
+<p>
+The advantage is not simply knowing how to use
+artificial intelligence.
+</p>
+
+<p>
+<strong>It is knowing something that artificial
+intelligence does not.</strong>
+</p>
+
+<blockquote>
+I asked Claude what humans should build for AI.
+The most interesting answer was not one of its ideas.
+It was the discovery that humans were already ahead
+of them.
+</blockquote>
+
+<div class="note">
+<strong>Research note</strong>
+<p>
+This article describes an exploratory conversation
+with Claude and a review of existing projects.
+It is not a controlled experiment or a comprehensive
+survey of AI infrastructure. The referenced tools
+were reviewed through their documentation, not
+independently benchmarked.
+</p>
+<a href="https://github.com/olegpiklovskyi/ai-ecosystem-insights">
+View the GitHub publication
+</a>
+</div>
+
+<a class="back" href="/insights/">
+&larr; Back to Insights
+</a>
+
+</div>
+</article>
+</main>
+
+<footer>
+    <a href="/">Oleg Piklovskyi</a>
+    &middot; Technology &amp; Innovation
+</footer>
+
+</body>
+</html>
