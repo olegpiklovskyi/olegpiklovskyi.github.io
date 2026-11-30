@@ -1,0 +1,446 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Skills | Oleg Piklovskyi</title>
+
+<meta name="description" content="Explore Oleg Piklovskyi's technical skills and areas of focus in artificial intelligence, data analytics, automation, web development and economic analysis.">
+
+<link rel="canonical" href="https://olegpiklovskyi.github.io/skills/">
+
+<meta property="og:title" content="Skills | Oleg Piklovskyi">
+<meta property="og:description" content="Technical skills, analytical thinking and emerging technologies.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://olegpiklovskyi.github.io/skills/">
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    background: #0b0e14;
+    color: #edf0f5;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    line-height: 1.7;
+}
+
+a {
+    color: #91b4ff;
+    text-decoration: none;
+}
+
+header {
+    border-bottom: 1px solid #292f3a;
+}
+
+nav {
+    max-width: 1100px;
+    margin: auto;
+    padding: 24px 20px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+}
+
+.logo {
+    font-size: 28px;
+    font-weight: 800;
+    letter-spacing: -1px;
+}
+
+.nav-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+    font-size: 15px;
+}
+
+.nav-links a:hover {
+    color: white;
+}
+
+.container {
+    max-width: 1100px;
+    margin: auto;
+    padding: 0 20px;
+}
+
+.hero {
+    padding: 75px 0 45px;
+}
+
+.eyebrow {
+    color: #e6a477;
+    text-transform: uppercase;
+    letter-spacing: 3px;
+    font-size: 12px;
+}
+
+h1 {
+    font-size: clamp(44px, 8vw, 76px);
+    line-height: 1.1;
+    letter-spacing: -2px;
+    margin: 18px 0;
+}
+
+.subtitle {
+    max-width: 750px;
+    font-size: 20px;
+    color: #a5adbb;
+}
+
+.skills-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 24px;
+    padding-bottom: 50px;
+}
+
+.skill-card {
+    background: #131821;
+    border: 1px solid #292f3a;
+    border-radius: 16px;
+    padding: 30px;
+    transition: border-color 0.2s;
+}
+
+.skill-card:hover {
+    border-color: #91b4ff;
+}
+
+.number {
+    color: #91b4ff;
+    font-size: 30px;
+    font-weight: 700;
+    margin-bottom: 16px;
+}
+
+.category {
+    color: #e6a477;
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+}
+
+h2 {
+    font-size: 25px;
+    line-height: 1.3;
+    margin: 16px 0;
+}
+
+.skill-card p {
+    color: #a5adbb;
+    font-size: 16px;
+}
+
+.skill-list {
+    list-style: none;
+    padding: 0;
+    margin: 24px 0 0;
+}
+
+.skill-list li {
+    padding: 12px 0;
+    border-bottom: 1px solid #292f3a;
+    color: #c8d1df;
+    font-size: 15px;
+}
+
+.skill-list li:last-child {
+    border-bottom: none;
+}
+
+.skill-list li::before {
+    content: "—";
+    color: #91b4ff;
+    margin-right: 10px;
+}
+
+.tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 25px;
+}
+
+.tag {
+    border: 1px solid #303846;
+    border-radius: 6px;
+    padding: 5px 10px;
+    color: #b7c2d4;
+    font-size: 12px;
+}
+
+.section {
+    border-top: 1px solid #292f3a;
+    padding: 35px 0 55px;
+}
+
+.section p {
+    color: #a5adbb;
+    max-width: 800px;
+    font-size: 17px;
+}
+
+.profile-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 25px;
+}
+
+.profile-link {
+    display: inline-block;
+    background: #131821;
+    border: 1px solid #303846;
+    border-radius: 8px;
+    padding: 12px 20px;
+    font-weight: 600;
+}
+
+.profile-link:hover {
+    border-color: #91b4ff;
+}
+
+footer {
+    border-top: 1px solid #292f3a;
+    text-align: center;
+    padding: 35px 20px;
+    color: #a5adbb;
+    font-size: 14px;
+}
+
+@media (max-width: 700px) {
+    .skills-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .hero {
+        padding: 45px 0 30px;
+    }
+
+    .skill-card {
+        padding: 24px;
+    }
+
+    .nav-links {
+        gap: 12px;
+        font-size: 13px;
+    }
+
+    .subtitle {
+        font-size: 18px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<nav>
+    <a class="logo" href="/">OP.</a>
+
+    <div class="nav-links">
+        <a href="/">Home</a>
+        <a href="/insights/">Insights</a>
+        <a href="/projects/">Projects</a>
+        <a href="/about/">About</a>
+        <a href="/skills/" aria-current="page">Skills</a>
+    </div>
+</nav>
+</header>
+
+<main class="container">
+
+<section class="hero">
+
+    <span class="eyebrow">Knowledge & Development</span>
+
+    <h1>Skills.</h1>
+
+    <p class="subtitle">
+        A combination of analytical thinking, emerging
+        technologies, independent research and practical
+        digital experimentation.
+    </p>
+
+</section>
+
+<section class="skills-grid">
+
+    <article class="skill-card">
+
+        <div class="number">01.</div>
+
+        <span class="category">Artificial Intelligence</span>
+
+        <h2>AI & Language Models</h2>
+
+        <p>
+            Exploring the capabilities, limitations and
+            practical applications of modern artificial
+            intelligence systems.
+        </p>
+
+        <ul class="skill-list">
+            <li>AI-assisted development</li>
+            <li>Prompt design and experimentation</li>
+            <li>Large language model evaluation</li>
+            <li>AI ecosystem research</li>
+            <li>Model Context Protocol exploration</li>
+        </ul>
+
+        <div class="tags">
+            <span class="tag">Claude</span>
+            <span class="tag">ChatGPT</span>
+            <span class="tag">LLM</span>
+            <span class="tag">MCP</span>
+        </div>
+
+    </article>
+
+    <article class="skill-card">
+
+        <div class="number">02.</div>
+
+        <span class="category">Data & Automation</span>
+
+        <h2>Analytics & Automation</h2>
+
+        <p>
+            Practical experimentation with automated
+            information processing, analytical systems
+            and data-driven workflows.
+        </p>
+
+        <ul class="skill-list">
+            <li>Data collection and analysis</li>
+            <li>Automated monitoring systems</li>
+            <li>Blockchain data exploration</li>
+            <li>API-based workflows</li>
+            <li>Python-based experimentation</li>
+        </ul>
+
+        <div class="tags">
+            <span class="tag">Python</span>
+            <span class="tag">API</span>
+            <span class="tag">Blockchain</span>
+            <span class="tag">Automation</span>
+        </div>
+
+    </article>
+
+    <article class="skill-card">
+
+        <div class="number">03.</div>
+
+        <span class="category">Digital Development</span>
+
+        <h2>Web Development</h2>
+
+        <p>
+            Building and maintaining structured digital
+            content and responsive websites using modern
+            web technologies.
+        </p>
+
+        <ul class="skill-list">
+            <li>HTML and CSS</li>
+            <li>Responsive web design</li>
+            <li>GitHub repository management</li>
+            <li>GitHub Pages deployment</li>
+            <li>Technical SEO fundamentals</li>
+        </ul>
+
+        <div class="tags">
+            <span class="tag">HTML</span>
+            <span class="tag">CSS</span>
+            <span class="tag">GitHub</span>
+            <span class="tag">SEO</span>
+        </div>
+
+    </article>
+
+    <article class="skill-card">
+
+        <div class="number">04.</div>
+
+        <span class="category">Research & Analysis</span>
+
+        <h2>Technology & Economic Analysis</h2>
+
+        <p>
+            Examining technological developments,
+            economic trends and the relationship between
+            innovation and business opportunities.
+        </p>
+
+        <ul class="skill-list">
+            <li>Independent research</li>
+            <li>Market and technology analysis</li>
+            <li>Critical thinking</li>
+            <li>Comparative evaluation</li>
+            <li>Business opportunity assessment</li>
+        </ul>
+
+        <div class="tags">
+            <span class="tag">Research</span>
+            <span class="tag">Economics</span>
+            <span class="tag">Innovation</span>
+            <span class="tag">Strategy</span>
+        </div>
+
+    </article>
+
+</section>
+
+<section class="section">
+
+    <h2>Continuous Learning</h2>
+
+    <p>
+        My approach to professional development is based
+        on continuous learning, practical experimentation
+        and critical evaluation of emerging technologies.
+        I focus on understanding how digital tools can
+        address real-world problems and create meaningful
+        opportunities.
+    </p>
+
+    <div class="profile-links">
+
+        <a class="profile-link" href="/projects/">
+            Explore Projects &rarr;
+        </a>
+
+        <a class="profile-link" href="/insights/">
+            Read Insights &rarr;
+        </a>
+
+        <a class="profile-link" href="/about/">
+            About Me &rarr;
+        </a>
+
+    </div>
+
+</section>
+
+</main>
+
+<footer>
+    &copy; 2026 Oleg Piklovskyi
+    <br>
+    <a href="/">Personal Website</a>
+    &nbsp;&middot;&nbsp;
+    <a href="https://github.com/olegpiklovskyi"
+       target="_blank" rel="noopener noreferrer">GitHub</a>
+</footer>
+
+</body>
+</html>
